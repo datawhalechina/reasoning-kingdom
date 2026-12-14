@@ -1,0 +1,175 @@
+/* Study 02 — original Reasoning Kingdom illustration, cobalt ink on white. */
+@font-face {
+  font-family: 'Fira Code';
+  src: url('./fonts/fira-code-latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --rk-ink: #0047ab;
+  --rk-line: #b8cbe4;
+  --rk-song: 'Songti SC', 'Songti TC', SimSun, 'Noto Serif CJK SC', 'Noto Serif SC', serif;
+  --vp-font-family-base: Georgia, var(--rk-song);
+  --vp-font-family-mono: 'Fira Code', ui-monospace, var(--rk-song);
+  --vp-c-text-1: var(--rk-ink);
+  --vp-c-text-2: #245ba9;
+  --vp-c-text-3: #3567ae;
+  --vp-c-brand-1: var(--rk-ink);
+  --vp-c-brand-2: #145ec7;
+  --vp-c-brand-3: var(--rk-ink);
+  --vp-c-brand-soft: #edf4ff;
+  --vp-c-bg: #fff;
+  --vp-c-bg-alt: #fff;
+  --vp-c-bg-soft: #f4f8fe;
+  --vp-c-divider: var(--rk-line);
+  --vp-c-gutter: var(--rk-line);
+  --vp-home-hero-name-color: var(--rk-ink);
+  --vp-layout-top-height: 32px;
+  --vp-nav-bg-color: #fff;
+  --vp-sidebar-bg-color: #fff;
+  --vp-code-block-bg: var(--vp-c-bg-soft);
+  --vp-code-color: var(--rk-ink);
+}
+body, button, input, select, textarea { font-family: var(--vp-font-family-base); }
+code, kbd, pre, samp, .vp-doc [class*='language-'] .lang { font-family: var(--vp-font-family-mono); }
+:focus-visible { outline: 2px solid var(--rk-ink); outline-offset: 3px; }
+::selection { background: #d7e7ff; color: var(--rk-ink); }
+.announcement-banner {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--vp-z-index-layout-top, 40);
+  background: var(--rk-ink);
+  color: white;
+  text-align: center;
+  font-size: clamp(11px, 3vw, 13px);
+  line-height: var(--vp-layout-top-height);
+  letter-spacing: .04em;
+}
+.VPNavBar .VPNavBarTitle .title { color: var(--rk-ink); font-size: 20px; }
+.VPNavBar .logo { height: 30px; width: auto; }
+.VPNavBar .VPNavBarMenuLink { font-weight: 600; }
+.VPNavBar .divider-line, .VPNavBar.home .divider-line { background: var(--rk-line); }
+
+/* Title opening and plate */
+.VPHome .VPHero {
+  margin: 0;
+  padding: clamp(32px, 5vw, 76px) 5vw;
+}
+.VPHome .VPHero.has-image .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+  text-align: left;
+}
+.VPHome .VPHero.has-image .main, .VPHome .VPHero .image {
+  width: 100%; min-width: 0; margin: 0; order: initial;
+}
+.VPHome .VPHero .image-container {
+  display: block; width: 100%; height: auto; margin: 0; transform: none;
+}
+.VPHome .VPHero .image-bg { display: none; }
+.VPHome .VPHero img.image-src {
+  position: static; transform: none; width: 100%; max-width: none; max-height: none;
+  aspect-ratio: 1; height: auto; object-fit: contain;
+}
+.VPHome .VPHero.has-image .name {
+  margin: 0; max-width: 100%; font-size: clamp(56px, 6.5vw, 92px);
+  line-height: 1.2; letter-spacing: .09em; font-weight: 700;
+}
+:lang(en) .VPHome .VPHero.has-image .name {
+  font-size: clamp(52px, 6vw, 84px); letter-spacing: -.035em; line-height: 1.02; font-weight: 400;
+}
+.VPHome .VPHero.has-image .text {
+  margin: 24px 0 0; padding: 0; max-width: 100%; font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.5; font-weight: 500; letter-spacing: .025em; text-wrap: balance;
+}
+.VPHome .VPHero.has-image .tagline {
+  margin: 0; padding-top: 10px; max-width: 100%; font-size: 17px; line-height: 1.6;
+}
+.VPHome .VPHero .actions {
+  margin: 0; padding: 0; margin-top: clamp(28px, 4vw, 60px);
+  display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 6%;
+}
+.VPHome .VPHero .action { padding: 0; border-top: 1px solid var(--rk-line); }
+.VPHome .actions .VPButton.medium {
+  display: flex; justify-content: space-between; align-items: center; gap: 4px;
+  padding: 14px 0; border: 0; border-radius: 0; font-size: 16px; font-weight: 600;
+  line-height: 1.6; color: var(--rk-ink); background: none; white-space: normal;
+}
+.VPHome .actions .VPButton::after { content: '→'; font: 20px Georgia, serif; }
+.VPHome .actions .VPButton:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+/* Volume notes, set as columns rather than cards */
+.VPHome .VPFeatures { padding: 0 5vw; }
+.VPHome .VPFeatures .items {
+  margin: 0; display: grid; grid-template-columns: 1fr 1fr 1.4fr .9fr;
+  gap: 3%; border-top: 2px solid var(--rk-ink); counter-reset: section;
+}
+.VPHome .VPFeatures .item { width: auto; padding: 24px 0; counter-increment: section; }
+.VPHome .VPFeature { border: 0; background: none; border-radius: 0; }
+.VPHome .VPFeature .box { padding: 0; }
+.VPHome .VPFeature .title { font-size: 19px; color: var(--rk-ink); line-height: 1.55; }
+.VPHome .VPFeature .title::before {
+  display: block; content: counter(section, decimal-leading-zero); margin-bottom: 16px;
+  font: italic 18px Georgia, serif;
+}
+.VPHome .VPFeature .details { font-size: 16px; line-height: 1.85; padding-top: 12px; }
+.VPHome .VPTeamMembersItem { background: none; }
+.VPHome .vp-doc h2 { color: var(--rk-ink); }
+.VPFooter .container :is(.message,.copyright) { font-size: 14px; line-height: 2; }
+.VPFooter a { color: var(--rk-ink); }
+
+/* Reading pages */
+.VPSidebar .VPSidebarItem .text, .VPDocAside .outline-link { font-size: 15px; }
+.VPSidebar .VPSidebarItem.is-active > .item .text { color: var(--rk-ink); font-weight: 700; }
+.VPDoc .vp-doc { font-size: 18px; line-height: 1.95; }
+.VPDoc .vp-doc :is(p,li) { line-height: inherit; }
+.VPDoc .vp-doc :is(h1,h2,h3,h4) { color: var(--rk-ink); line-height: 1.45; letter-spacing: .025em; }
+.VPDoc .vp-doc h1 { font-size: clamp(28px, 3vw, 38px); }
+.VPDoc .vp-doc h2 { margin-top: 2em; padding-top: 1em; }
+.VPDoc .vp-doc blockquote { border-color: var(--rk-ink); padding-left: 1em; }
+.VPDoc .vp-doc blockquote p { font-size: 1em; }
+.vp-doc .center hr { width: 20%; margin: 2em auto; border-color: var(--rk-line); }
+.vp-doc .custom-block, .vp-doc div[class*='language-'], .VPDocFooter .pager-link {
+  border-radius: 0; border-color: var(--rk-line);
+}
+.vp-doc .custom-block { border-left: 3px solid var(--vp-custom-block-text-color, var(--rk-ink)); font-size: 16px; }
+.vp-doc .details-summary, .vp-doc summary { font-weight: bold; color: var(--rk-ink); }
+.vp-doc mjx-container[display='true'] { overflow-x: auto; overflow-y: hidden; padding: .5em 0; }
+.vp-doc mjx-container[display='true'] svg { max-width: none; }
+.vp-doc table { font-size: 16px; line-height: 1.65; }
+.vp-doc :is(td, th) { font-size: inherit; }
+.vp-doc th { color: var(--rk-ink); }
+.vp-doc div[class*='language-'] pre { line-height: 1.65; }
+.vp-doc div[class*='language-'] code { font-size: 14px; }
+
+/* Long bilingual navigation needs the full screen menu on tablets. */
+@media (min-width: 768px) and (max-width: 1151px) {
+  .VPNavBar .content-body :is(.menu, .translations, .social-links, .extra) { display: none; }
+  .VPNav .VPNavBar .hamburger, .VPNav .VPNavScreen { display: block; }
+}
+@media (max-width: 959px) {
+  .VPHome .VPHero.has-image .container { grid-template-columns: 100%; gap: 24px; }
+  .VPHome .VPHero .image { max-width: 600px; justify-self: center; }
+
+  .VPHome .VPFeatures .items { grid-template-columns: repeat(2, 1fr); gap: 0 6%; }
+  .VPHome .VPHero .actions { margin-top: 24px; }
+}
+@media (max-width: 560px) {
+  .VPHome .VPHero.has-image .name { font-size: 13vw; }
+  .VPHome .VPHero.has-image .text { margin-top: 16px; font-size: 19px; }
+  .VPHome .VPHero .actions { column-gap: 12px; }
+  .VPHome .actions .VPButton.medium { font-size: clamp(12px, 3.55vw, 16px); }
+
+  .VPHome .VPFeatures .items { grid-template-columns: 100%; }
+  .VPHome .VPFeatures .item + .item { border-top: 1px solid var(--rk-line); }
+  .VPHome .VPFeature .title::before { display: inline; margin-right: 14px; }
+  .VPDoc .vp-doc { font-size: 17px; }
+}
+@media print {
+  .announcement-banner { display: none; }
+  :root { --vp-layout-top-height: 0px; }
+  .vp-doc mjx-container[display='true'] { overflow: visible; }
+}

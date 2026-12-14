@@ -7,7 +7,7 @@ hero:
   tagline: From entropy to boundaries, questioning the nature of intelligence
   image:
     src: /ReasoningKingdom.png
-    alt: Reasoning Kingdom
+    alt: A pig engineer, a Pallas’s cat professor, a raccoon dog mathematician and a seal judge discussing a hand-cranked calculator
   actions:
     - theme: brand
       text: Prequel

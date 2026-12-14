@@ -8,7 +8,7 @@ hero:
   tagline: 从熵增到边界，追问智能的本质
   image:
     src: ReasoningKingdom.png
-    alt: 推理王国
+    alt: 小小猪工程师、兔狲教授、狸猫数学家和海豹法官围着手摇计算器讨论
   actions:
     - theme: brand
       text: 推理王国地图
